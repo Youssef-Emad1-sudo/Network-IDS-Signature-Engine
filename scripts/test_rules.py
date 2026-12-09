@@ -1,6 +1,7 @@
 import os
 import re
 import json
+import sys
 import subprocess
 from pathlib import Path
 from collections import Counter
@@ -204,6 +205,15 @@ def main():
     print(f"JSON report saved: {json_file}")
     print(f"Text report saved: {report_file}")
 
+    return summary
+
 
 if __name__ == "__main__":
-    main()
+    summary = main()
+
+    if summary["failed"] > 0:
+        print("\nRegression tests failed!")
+        sys.exit(1)
+
+    print("\nAll regression tests passed!")
+    sys.exit(0)

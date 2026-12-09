@@ -11,5 +11,5 @@ alert http any any -> any any (msg:"NIDS WEB Directory Traversal Attempt"; flow:
 alert icmp any any -> any any (msg:"NIDS RECON ICMP Ping Sweep"; itype:8; threshold: type both, track by_src, count 5, seconds 10; sid:1000011; rev:2;)
 alert dns any any -> any any (msg:"NIDS DNS Suspicious XYZ Domain"; dns.query; content:".xyz"; nocase; sid:1000012; rev:1;)
 alert tcp any any -> any any (msg:"NIDS DOS TCP SYN Flood"; flags:S; flow:stateless; threshold: type threshold, track by_src, count 20, seconds 10; sid:1000013; rev:1;)
-alert tcp any any -> any 22 (msg:"NIDS BRUTE FORCE SSH Repeated Attempts"; flags:S; flow:stateless; threshold: type threshold, track by_src, count 5, seconds 60; sid:1000014; rev:1;)
-alert tcp any any -> any 445 (msg:"NIDS RECON SMB Service Connection"; flags:S; flow:stateless; sid:1000015; rev:1;)
+alert tcp any any -> any 22 (msg:"NIDS BRUTE FORCE SSH Repeated Attempts"; flow:to_server; flags:S; threshold: type threshold, track by_src, count 5, seconds 60; sid:1000014; rev:2;)
+alert tcp any any -> any 445 (msg:"NIDS RECON SMB Service Connection"; flow:to_server; flags:S; sid:1000015; rev:2;)
