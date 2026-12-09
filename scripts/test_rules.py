@@ -72,6 +72,7 @@ def run_test(pcap_file, expected_sids, category):
     command = [
         "suricata",
         "-c", SURICATA_CONFIG,
+        "-S", str(PROJECT_DIR / "rules" / "local.rules"),
         "-r", str(pcap_file),
         "-l", str(output_dir),
         "-k", "none"
